@@ -1,5 +1,6 @@
 package com.reliaquest.api.config;
 
+import java.time.Duration;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,6 +10,8 @@ import org.springframework.web.client.RestTemplate;
 public class ApiConfiguration {
     @Bean
     public RestTemplate restTemplate(RestTemplateBuilder builder) {
-        return builder.build();
+        return builder.setConnectTimeout(Duration.ofMillis(5))
+                .setReadTimeout(Duration.ofMillis(5))
+                .build();
     }
 }

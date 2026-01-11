@@ -1,2 +1,13 @@
-spring.application.name: employee-api
-server.port: 8111
+mock:
+  employee:
+    api:
+      url: http://localhost:8112/api/v1/employee
+spring:
+  application:
+    name: employee-api
+logging:
+  level:
+    com:
+      reliaquest: DEBUG
+server:
+  port: '8111'

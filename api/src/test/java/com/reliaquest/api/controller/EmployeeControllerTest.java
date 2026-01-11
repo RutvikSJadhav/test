@@ -28,17 +28,17 @@ class EmployeeControllerTest {
 
     @Test
     void getAllEmployees_Success() {
-        // Arrange
+        // given
         List<Employee> employees = Arrays.asList(
                 createEmployee("1", "John Doe", 100000, 30, "Engineer"),
                 createEmployee("2", "Jane Smith", 120000, 35, "Manager"));
 
         when(employeeService.getAllEmployees()).thenReturn(employees);
 
-        // Act
+        // when
         ResponseEntity<List<Employee>> response = employeeController.getAllEmployees();
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -48,13 +48,13 @@ class EmployeeControllerTest {
 
     @Test
     void getAllEmployees_Exception() {
-        // Arrange
+        // given
         when(employeeService.getAllEmployees()).thenThrow(new RuntimeException("Service error"));
 
-        // Act
+        // when
         ResponseEntity<List<Employee>> response = employeeController.getAllEmployees();
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
         assertNull(response.getBody());
@@ -62,7 +62,7 @@ class EmployeeControllerTest {
 
     @Test
     void getEmployeesByNameSearch_Success() {
-        // Arrange
+        // given
         String searchString = "John";
         List<Employee> employees = Arrays.asList(
                 createEmployee("1", "John Doe", 100000, 30, "Engineer"),
@@ -70,10 +70,10 @@ class EmployeeControllerTest {
 
         when(employeeService.getEmployeesByNameSearch(searchString)).thenReturn(employees);
 
-        // Act
+        // when
         ResponseEntity<List<Employee>> response = employeeController.getEmployeesByNameSearch(searchString);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -83,16 +83,16 @@ class EmployeeControllerTest {
 
     @Test
     void getEmployeeById_Success() {
-        // Arrange
+        // given
         String employeeId = "123";
         Employee employee = createEmployee(employeeId, "John Doe", 100000, 30, "Engineer");
 
         when(employeeService.getEmployeeById(employeeId)).thenReturn(employee);
 
-        // Act
+        // when
         ResponseEntity<Employee> response = employeeController.getEmployeeById(employeeId);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -102,14 +102,14 @@ class EmployeeControllerTest {
 
     @Test
     void getEmployeeById_NotFound() {
-        // Arrange
+        // given
         String employeeId = "999";
         when(employeeService.getEmployeeById(employeeId)).thenReturn(null);
 
-        // Act
+        // when
         ResponseEntity<Employee> response = employeeController.getEmployeeById(employeeId);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
         assertNull(response.getBody());
@@ -117,14 +117,14 @@ class EmployeeControllerTest {
 
     @Test
     void getHighestSalaryOfEmployees_Success() {
-        // Arrange
+        // given
         Integer highestSalary = 150000;
         when(employeeService.getHighestSalary()).thenReturn(highestSalary);
 
-        // Act
+        // when
         ResponseEntity<Integer> response = employeeController.getHighestSalaryOfEmployees();
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -134,14 +134,14 @@ class EmployeeControllerTest {
 
     @Test
     void getTopTenHighestEarningEmployeeNames_Success() {
-        // Arrange
+        // given
         List<String> topEarners = Arrays.asList("Employee1", "Employee2", "Employee3");
         when(employeeService.getTopTenHighestEarningEmployeeNames()).thenReturn(topEarners);
 
-        // Act
+        // when
         ResponseEntity<List<String>> response = employeeController.getTopTenHighestEarningEmployeeNames();
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -151,7 +151,7 @@ class EmployeeControllerTest {
 
     @Test
     void createEmployee_Success() {
-        // Arrange
+        // given
         CreateEmployeeInput input = new CreateEmployeeInput();
         input.setName("New Employee");
         input.setSalary(90000);
@@ -161,10 +161,10 @@ class EmployeeControllerTest {
         Employee createdEmployee = createEmployee("new-id", "New Employee", 90000, 28, "Junior Developer");
         when(employeeService.createEmployee(any(CreateEmployeeInput.class))).thenReturn(createdEmployee);
 
-        // Act
+        // when
         ResponseEntity<Employee> response = employeeController.createEmployee(input);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -174,7 +174,7 @@ class EmployeeControllerTest {
 
     @Test
     void createEmployee_Exception() {
-        // Arrange
+        // given
         CreateEmployeeInput input = new CreateEmployeeInput();
         input.setName("New Employee");
         input.setSalary(90000);
@@ -184,10 +184,10 @@ class EmployeeControllerTest {
         when(employeeService.createEmployee(any(CreateEmployeeInput.class)))
                 .thenThrow(new RuntimeException("Service error"));
 
-        // Act
+        // when
         ResponseEntity<Employee> response = employeeController.createEmployee(input);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
         assertNull(response.getBody());
@@ -195,15 +195,15 @@ class EmployeeControllerTest {
 
     @Test
     void deleteEmployeeById_Success() {
-        // Arrange
+        // given
         String employeeId = "123";
         String employeeName = "John Doe";
         when(employeeService.deleteEmployeeById(employeeId)).thenReturn(employeeName);
 
-        // Act
+        // when
         ResponseEntity<String> response = employeeController.deleteEmployeeById(employeeId);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
@@ -213,14 +213,14 @@ class EmployeeControllerTest {
 
     @Test
     void deleteEmployeeById_NotFound() {
-        // Arrange
+        // given
         String employeeId = "999";
         when(employeeService.deleteEmployeeById(employeeId)).thenThrow(new RuntimeException("Employee not found"));
 
-        // Act
+        // when
         ResponseEntity<String> response = employeeController.deleteEmployeeById(employeeId);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
         assertNull(response.getBody());
@@ -228,14 +228,14 @@ class EmployeeControllerTest {
 
     @Test
     void deleteEmployeeById_Exception() {
-        // Arrange
+        // given
         String employeeId = "123";
         when(employeeService.deleteEmployeeById(employeeId)).thenThrow(new RuntimeException("Service error"));
 
-        // Act
+        // when
         ResponseEntity<String> response = employeeController.deleteEmployeeById(employeeId);
 
-        // Assert
+        // Then
         assertNotNull(response);
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
         assertNull(response.getBody());
@@ -248,7 +248,7 @@ class EmployeeControllerTest {
                 .salary(salary)
                 .age(age)
                 .title(title)
-                .email(name.toLowerCase().replace(" ", ".") + "@company.com")
+                .email(name.toLowerCase().replace(" ", ".") + "@gmail.com")
                 .build();
     }
 }
